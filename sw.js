@@ -1,5 +1,5 @@
 var V="gamehub-v3";
-var CORE=["./","index.html","manifest.json","icons/icon-192.png","icons/icon-512.png"];
+var CORE=["./","index.html","manifest.json","icon/icon-192.png","icon/icon-512.png"];
 var CDN="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js";
 self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){
 return c.addAll(CORE).then(function(){return fetch(CDN,{mode:"no-cors"}).then(function(r){return c.put(CDN,r)}).catch(function(){})})}).then(function(){return self.skipWaiting()}))});
