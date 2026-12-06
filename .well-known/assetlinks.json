@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.mareonnmrn_ai.twa",
+        "sha256_cert_fingerprints": ["9C:14:22:49:24:7F:47:DD:A1:03:88:65:1B:D0:51:71:51:B4:9B:52:82:BE:06:37:9F:D6:AD:5A:8F:E1:BA:03"]
+      }
+    }]
