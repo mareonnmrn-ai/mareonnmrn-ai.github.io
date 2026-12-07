@@ -1,7 +1,7 @@
 /* Game Hub - service worker
    Aturan: jangan pernah menyimpan halaman error (404/500) ke cache,
    dan kalau halaman utama gagal dibuka, pakai salinan terakhir yang tersimpan. */
-var VER = "gh-v3";
+var VER = "gh-v4";
 var SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
@@ -34,6 +34,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; /* domain lain (berita, API, XL) tidak disentuh */
+  if (req.headers.get("range") || /\.(mp3|m4a|ogg|mp4|webm)$/i.test(url.pathname)) return; /* musik/video: biar browser yang urus */
 
   if (req.mode === "navigate") {
     e.respondWith(
