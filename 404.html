@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>Game Hub</title>
+<style>
+html,body{height:100%;margin:0}
+body{background:#0b1020;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+main{max-width:340px}
+.sp{width:44px;height:44px;margin:0 auto 18px;border-radius:50%;border:4px solid #2a3566;border-top-color:#29b6e8;animation:r 1s linear infinite}
+.off .sp{animation:none;border-color:#f59e0b;border-top-color:#f59e0b}
+h1{font-size:20px;margin:0 0 8px}
+p{margin:0 0 18px;font-size:14px;line-height:1.5;color:#b9c4ee}
+button{border:0;border-radius:14px;padding:12px 22px;font-size:15px;font-weight:800;color:#fff;background:#5146e5}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sp{animation:none}}
+</style>
+</head>
+<body>
+<main id="m">
+<div class="sp"></div>
+<h1 id="t">Memuat Game Hub…</h1>
+<p id="d">Sebentar, membuka halaman utama.</p>
+<button id="b" type="button" hidden>Coba lagi</button>
+</main>
+<script>
+var KEY="gh_404_try",$=function(i){return document.getElementById(i)};
+function get(){try{return +(sessionStorage.getItem(KEY)||0)}catch(e){return 0}}
+function set(n){try{sessionStorage.setItem(KEY,String(n))}catch(e){}}
+function go(){set(get()+1);location.replace("/?r="+Date.now())}
+function say(off,t,d,btn){$("m").className=off?"off":"";$("t").textContent=t;$("d").textContent=d;$("b").hidden=!btn}
+function run(){
+ if(navigator.onLine===false){say(true,"Memerlukan Akses Internet","Sambungkan internet. Aplikasi akan terbuka otomatis.",true);return}
+ var n=get();
+ if(n<4){say(false,"Memuat Game Hub…","Sebentar, membuka halaman utama.",false);setTimeout(go,900*(n+1))}
+ else say(false,"Halaman belum bisa dibuka","Pastikan internet aktif, lalu tekan Coba lagi.",true)}
+$("b").onclick=function(){set(0);run()};
+window.addEventListener("online",function(){set(0);run()});
+window.addEventListener("offline",run);
+run();
+</script>
+</body>
+</html>
