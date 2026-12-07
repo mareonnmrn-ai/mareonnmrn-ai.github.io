@@ -1,7 +1,7 @@
 /* Game Hub - service worker
    Aturan: jangan pernah menyimpan halaman error (404/500) ke cache,
    dan kalau halaman utama gagal dibuka, pakai salinan terakhir yang tersimpan. */
-var VER = "gh-v4";
+var VER = "gh-v5";
 var SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {

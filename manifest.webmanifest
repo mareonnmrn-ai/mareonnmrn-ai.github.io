@@ -1,18 +1,17 @@
 {
   "name": "Jam Kita",
   "short_name": "Jam Kita",
-  "description": "Jam, game, dan alat dalam satu aplikasi",
-  "id": "/",
-  "start_url": "./index.html",
+  "description": "Jam Kita - jam dunia, game, dan alat bantu",
+  "id": "./",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#1e3a8a",
+  "orientation": "portrait",
+  "background_color": "#2563eb",
   "theme_color": "#2563eb",
   "lang": "id",
   "icons": [
-    {"src": "icon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
