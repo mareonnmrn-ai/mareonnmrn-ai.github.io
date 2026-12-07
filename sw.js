@@ -1,7 +1,7 @@
 /* Game Hub - service worker
    Aturan: jangan pernah menyimpan halaman error (404/500) ke cache,
    dan kalau halaman utama gagal dibuka, pakai salinan terakhir yang tersimpan. */
-var VER = "gh-v5";
+var VER = "gh-v6";
 var SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
@@ -66,6 +66,17 @@ self.addEventListener("fetch", function (e) {
         return res;
       }).catch(function () { return hit; });
       return hit || net;
+    })
+  );
+});
+
+/* ketuk notifikasi alarm: buka / tampilkan aplikasi */
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  e.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (l) {
+      if (l.length && l[0].focus) return l[0].focus();
+      return self.clients.openWindow("./#jam");
     })
   );
 });
