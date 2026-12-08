@@ -306,7 +306,7 @@ function H(a,f){try{ms.setActionHandler(a,f)}catch(e){}}
 function stopRing(){try{W.ghAlarm&&W.ghAlarm.stop()}catch(e){}}
 try{
 if(rng){ms.metadata=new MediaMetadata({title:"\u23F0 Alarm berbunyi",artist:W.ghRingLabel||"Jam Kita",artwork:art("\u23F0","#b91c1c")});H("play",null);H("pause",stopRing)}
-else if(mus){ms.metadata=new MediaMetadata({title:W.ghTrackName||"Musik latar",artist:"Game Hub",artwork:art("\uD83C\uDFB5","#4f46e5")});H("play",function(){W.ghMusicSet(true)});H("pause",function(){W.ghMusicSet(false)})}
+else if(mus){ms.metadata=new MediaMetadata({title:W.ghTrackName||"Musik latar",artist:"Jam Kita",artwork:art("\uD83C\uDFB5","#4f46e5")});H("play",function(){W.ghMusicSet(true)});H("pause",function(){W.ghMusicSet(false)})}
 else if(kp){ms.metadata=new MediaMetadata({title:"\u23F0 Alarm aktif",artist:"Jam Kita",artwork:art("\u23F0","#334155")});H("play",function(){});H("pause",function(){})}
 else{ms.metadata=null;H("play",null);H("pause",null)}
 }catch(e){}
