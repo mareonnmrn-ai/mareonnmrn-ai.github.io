@@ -350,7 +350,7 @@ D.getElementById("ghRingOff").onclick=stop;D.getElementById("ghRingOff").addEven
 (function(){
 /* Situs luar yang dibuka di dalam tab: Cek Kuota, Downloader YouTube, Downloader TikTok.
    Tanpa "pra-cek" fetch (itu penyebab error palsu "belum bisa dijangkau"): iframe langsung dimuat. */
-var EXT={akrab:["https://xl-ku.my.id/","Cek Kuota"],ytdl:["https://ytmp3s.pl/","Downloader YouTube"],ttdl:["https://snaptik.fi/id","Downloader TikTok"],url:["https://www.shorturl.at/","Short URL"]},
+var EXT={akrab:["https://xl-ku.my.id/","Cek Kuota"],ytdl:["https://ytmp3s.pl/","Downloader YouTube"],ttdl:["https://snaptik.fi/id","Downloader TikTok"],url:["https://hyperhost.ua/tools/en/surli?gad_source=1&gad_campaignid=12081252383&gbraid=0AAAAADyYu_jwkytr75gAskZdiEkno9cJZ&gclid=Cj0KCQiAz9nYBhDbARIsAHKZyouGre1V88V9jc81Yy0LBQWBO31TFKYYY4szm0WtiG3qbs0AyewNw1IaAvW_EALw_wcB","Short URL"]},
 st={},cur="",tm=0,E=function(i){return document.getElementById(i)},bar=E("akBar"),msg=E("akMsg");
 window.EXTS=EXT;
 function stt(k){return st[k]||(st[k]={ok:false,loading:false,run:0})}
