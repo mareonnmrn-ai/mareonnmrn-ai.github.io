@@ -366,9 +366,11 @@ if(cur===k){clearTimeout(tm);if(navigator.onLine===false){s.ok=false;say("Memerl
 E("akRetry").onclick=load;E("akRe").onclick=load;
 window.ghAkrabTab=function(k){cur=EXT[k]?k:"";bar.hidden=!cur;if(!cur){msg.hidden=true;clearTimeout(tm);return}links(k);if(stt(k).ok)msg.hidden=true;else load()};
 window.addEventListener("online",function(){if(cur&&!stt(cur).ok)load()})})();
+function lastTab(){try{var t=localStorage.getItem("gh_last_tab");return t&&S[t]?t:"jam"}catch(e){return"jam"}}
 function show(k){
-var sm=/^s-([a-z0-9]{4,20})$/i.exec(k);if(sm){openShort(sm[1].toLowerCase());k="ular"}
-if(!S[k])k="ular";
+var sm=/^s-([a-z0-9]{4,20})$/i.exec(k);if(sm){openShort(sm[1].toLowerCase());k=lastTab()}
+if(!S[k])k=lastTab();
+try{localStorage.setItem("gh_last_tab",k)}catch(e){}
 tabs.forEach(function(t){t.setAttribute("aria-selected",t.dataset.g===k)});
 Object.keys(S).forEach(function(n){var f=document.getElementById("f-"+n);
 if(n===k){if(window.EXTS&&EXTS[n]){}else if(!f.srcdoc)f.srcdoc=S[n];f.hidden=false;applyFrameTheme(f,document.documentElement.getAttribute("data-theme")||"light")}else f.hidden=true});
@@ -386,7 +388,7 @@ tabs.forEach(function(t){t.onclick=function(){show(t.dataset.g);closeMenu()}});
 document.addEventListener("click",function(e){if(!appMenu.hidden&&!appMenu.contains(e.target)&&!menuBtn.contains(e.target))closeMenu()});
 (function(){var cr=document.getElementById("cr");cr.hidden=false;document.getElementById("crn").onclick=function(){cr.hidden=true}})();
 window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
-show(location.hash.slice(1)||"jam");
+show(location.hash.slice(1)||lastTab());
 </script>
 <script>
 (function(){
